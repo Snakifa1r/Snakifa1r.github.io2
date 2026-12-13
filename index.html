@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="origin">
 <title>PLAYLIST!｜聽前奏猜歌</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
@@ -18,9 +18,9 @@ main{max-width:1180px;margin:auto;padding:55px 28px 90px}.section-title{display:
 <header><a class="logo" href="index.html">PLAY<span>LIST</span>! ♪</a><nav class="nav"><a href="#how">怎麼玩</a><a href="studentwork.html">歌曲管理</a><a class="pill" href="#game">開始猜歌 ↗</a></nav></header>
 <section class="hero"><div><div class="eyebrow">🎧 YOUR DAILY MUSIC PARTY</div><h1>聽前奏，<br><span class="pink">猜出那首歌！</span></h1><p>熟悉的旋律響起，你能在時間結束前猜出歌名嗎？準備好耳朵，來挑戰你的音樂直覺！</p><a class="primary" href="#game">開始挑戰 <span>➜</span></a></div><div class="hero-art"><div class="disc"></div><div class="sticker s1">TURN IT UP! ✨</div><div class="sticker s2">GOOD VIBES ONLY</div><div class="sticker s3">♫</div></div></section>
 <div class="ticker"><span>♫ GUESS THE SONG　✦　TRUST YOUR EARS　♫　MUSIC IS A MOOD　✦　GUESS THE SONG　♫　TRUST YOUR EARS　✦　MUSIC IS A MOOD　✦　</span></div>
-<main><section id="game"><div class="section-title"><h2>🎵 猜歌挑戰</h2><p>最多 8 題 · 每題 15 秒 · 答對得 100 分</p></div><div class="game-shell" id="gameShell"><div class="start-screen" id="startScreen"><div class="big-icon">🎤</div><h3>準備好接受挑戰了嗎？</h3><p>聽一段旋律，從四個選項中選出正確歌名。每題可以重播兩次，答對越多分數越高！</p><button class="start-btn" id="startBtn">LET'S PLAY! ▶</button></div><div id="playScreen" hidden><div class="game-top"><span class="tag" id="roundTag">ROUND 01 / 08</span><div class="stats"><div class="stat"><small>得分 SCORE</small><b id="score">0</b></div><div class="stat"><small>剩餘時間</small><b id="time">15</b></div><div class="stat"><small>重播次數</small><b id="replays">2</b></div></div></div><div class="progress"><span id="progressBar"></span></div><div class="question-area"><div class="album" id="album">🎶</div><h3>這段旋律是哪一首歌？</h3><p>仔細聽聽看，選出你覺得正確的答案！</p><button class="play-btn" id="playBtn" aria-label="播放音樂">▶</button><div class="play-hint" id="playHint">點擊播放旋律</div></div><div class="answers" id="answers"></div><div class="feedback" id="feedback" aria-live="polite"></div><div class="next-row"><button class="next-btn" id="nextBtn">下一題 →</button></div></div><div class="result-screen" id="resultScreen" hidden><div class="big-icon">🏆</div><h3>挑戰完成！</h3><p id="resultText"></p><button class="start-btn" id="againBtn">再玩一次 ↻</button></div></div><div class="fineprint">你可以到「歌曲管理」新增自己的 MP3。歌曲會保存在目前瀏覽器中，並可直接加入猜歌題庫。</div></section>
+<main><section id="game"><div class="section-title"><h2>🎵 猜歌挑戰</h2><p>最多 8 題 · 每題 15 秒 · 答對得 100 分</p></div><div class="game-shell" id="gameShell"><div class="start-screen" id="startScreen"><div class="big-icon">🎤</div><h3>準備好接受挑戰了嗎？</h3><p>聽一段旋律，從四個選項中選出正確歌名。每題可以重播兩次，答對越多分數越高！</p><button class="start-btn" id="startBtn">LET'S PLAY! ▶</button></div><div id="playScreen" hidden><div class="game-top"><span class="tag" id="roundTag">ROUND 01 / 08</span><div class="stats"><div class="stat"><small>得分 SCORE</small><b id="score">0</b></div><div class="stat"><small>剩餘時間</small><b id="time">15</b></div><div class="stat"><small>重播次數</small><b id="replays">2</b></div></div></div><div class="progress"><span id="progressBar"></span></div><div class="question-area"><div class="album" id="album">🎶</div><h3>這段旋律是哪一首歌？</h3><p>仔細聽聽看，選出你覺得正確的答案！</p><button class="play-btn" id="playBtn" aria-label="播放音樂">▶</button><div class="play-hint" id="playHint">點擊播放旋律</div></div><div class="answers" id="answers"></div><div class="feedback" id="feedback" aria-live="polite"></div><div class="next-row"><button class="next-btn" id="nextBtn">下一題 →</button></div></div><div id="youtubePlayerWrap" style="width:320px;max-width:100%;min-height:200px;margin:12px auto 0;display:none"><div id="youtubePlayer"></div><div id="youtubeFallback" style="display:none;margin-top:8px"><iframe id="youtubeFallbackFrame" title="YouTube 播放清單" width="320" height="200" style="width:100%;max-width:100%;border:0;border-radius:12px" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="origin"></iframe></div><div id="youtubeDebug" style="font-size:12px;color:#776d80;text-align:center;margin-top:6px"></div></div><div class="result-screen" id="resultScreen" hidden><div class="big-icon">🏆</div><h3>挑戰完成！</h3><p id="resultText"></p><button class="start-btn" id="againBtn">再玩一次 ↻</button></div></div><div class="fineprint">你可以到「歌曲管理」新增自己的 MP3。歌曲會保存在目前瀏覽器中，並可直接加入猜歌題庫。</div></section>
 <section id="how" class="features"><article class="feature"><div class="emoji">🎧</div><h3>仔細聽前奏</h3><p>按下播放鍵，辨認旋律、節奏和音色，找出你熟悉的那首歌。</p></article><article class="feature"><div class="emoji">⏱️</div><h3>限時快問快答</h3><p>每題有 15 秒，考驗你的反應速度和音樂記憶力。</p></article><article class="feature"><div class="emoji">🔥</div><h3>挑戰最高分</h3><p>累積答對分數，看看自己是不是朋友圈的猜歌王！</p></article></section></main>
-<div id="youtubePlayerWrap" style="width:320px;max-width:100%;min-height:200px;margin:12px auto 0;display:none"><div id="youtubePlayer"></div></div>
+
 <footer><b>PLAYLIST! ♪</b>　把音樂打開，把快樂放大。<br><br>© 2026 PLAYLIST! Music Quiz · 學生網頁設計作品</footer>
 <script>
 // 題庫先使用原創示範旋律；正式使用歌曲時，可在每題加入 audio: 'graph/song01.mp3'
@@ -76,8 +76,8 @@ async function initYouTubePlaylist(){
      }
     },400);
     const limit=setTimeout(()=>finish(false,new Error('等待播放清單逾時，請確認播放清單可公開觀看')),18000);
-    ytPlayer=new YT.Player('youtubePlayer',{width:'320',height:'200',videoId:'M7lc1UVf-VE',playerVars:{playsinline:1,rel:0,origin:window.location.origin},events:{
-     onReady:()=>{ytReady=true;ytPlayer.cuePlaylist({listType:'playlist',list:listId,index:0});},
+    ytPlayer=new YT.Player('youtubePlayer',{width:'320',height:'200',videoId:'M7lc1UVf-VE',playerVars:{playsinline:1,rel:0,enablejsapi:1,origin:window.location.origin,widget_referrer:window.location.href},events:{
+     onReady:()=>{ytReady=true;try{ytPlayer.getIframe().setAttribute('referrerpolicy','origin');}catch(e){}ytPlayer.cuePlaylist({listType:'playlist',list:listId,index:0});},
      onStateChange:(event)=>{
       if(event.data===YT.PlayerState.PLAYING&&ytClipPending){
        ytClipPending=false;
@@ -107,6 +107,12 @@ async function initYouTubePlaylist(){
  }catch(e){
   ytLoadError=e.message||'播放清單無法載入';
   console.warn('YouTube playlist:',e);
+  const wrap=document.getElementById('youtubePlayerWrap');
+  wrap.style.display='block';
+  document.getElementById('youtubeDebug').textContent='播放器載入失敗：'+ytLoadError+'。下方提供 YouTube 官方播放清單播放器供測試。';
+  const fallback=document.getElementById('youtubeFallback');
+  const frame=document.getElementById('youtubeFallbackFrame');
+  if(listId){fallback.style.display='block';frame.src='https://www.youtube.com/embed/videoseries?list='+encodeURIComponent(listId)+'&enablejsapi=1&origin='+encodeURIComponent(window.location.origin);}
   return false;
  }
 }
@@ -121,6 +127,8 @@ const $=id=>document.getElementById(id);
 function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
 async function startGame(){$('startBtn').disabled=true;$('againBtn').disabled=true;
  try{
+ const hasSavedList=!!localStorage.getItem(YT_LIST_KEY);
+ if(hasSavedList){$('youtubePlayerWrap').style.display='block';$('youtubeDebug').textContent='正在連線 YouTube 播放清單…';}
  await loadSongBank();stopCurrentAudio();ytActive=false;
  const savedPlaylistId=localStorage.getItem(YT_LIST_KEY);
  const hasPlaylist=await initYouTubePlaylist();
@@ -128,7 +136,7 @@ async function startGame(){$('startBtn').disabled=true;$('againBtn').disabled=tr
   throw new Error('已儲存 YouTube 播放清單，但載入失敗：'+(ytLoadError||'未知錯誤')+'。請確認使用 https 網址開啟網站（不要直接雙擊 index.html），並確認播放清單可公開觀看。');
  }
  const source=hasPlaylist?ytBank():bank;
- if(hasPlaylist){ytActive=true;document.getElementById('youtubePlayerWrap').style.display='block';}
+ if(hasPlaylist){ytActive=true;document.getElementById('youtubePlayerWrap').style.display='block';document.getElementById('youtubeDebug').textContent='YouTube 播放清單已載入。';document.getElementById('youtubeFallback').style.display='none';}
  activeBank=source;
  questions=shuffle(source).slice(0,8);totalRounds=questions.length;index=0;score=0;$('startScreen').hidden=true;$('resultScreen').hidden=true;$('playScreen').hidden=false;showQuestion();
  }catch(e){console.error(e);alert('遊戲啟動失敗：'+(e.message||e));}
